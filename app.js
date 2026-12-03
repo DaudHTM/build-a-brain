@@ -98,7 +98,7 @@ document.addEventListener('visibilitychange',()=>{visible=!document.hidden;if(vi
 window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.widgetState?.modelContent;if(state){chosen=sources[state.input]?state.input:chosen;focus=state.attention==='divided'?'divided':'focused';q('#brain-attention').value=focus;updateChoices();}});
 updateCounts();animate(performance.now());
  
-import {initWalkthrough} from './walkthrough.js';
+import {initWalkthrough} from './walkthrough.js?v=walkthrough-sync-3';
 walkthrough=initWalkthrough({THREE,root,scene,camera,controls,boardG,sourceGroup,ground,cpu,ramG,drive,labels,memoryMeshes,palette,mat,box,cyl,line,resize,
  setCamera:(position,target)=>{cameraGoal=position.clone();targetGoal=target.clone();},
  setTick:fn=>{tourTick=fn;},
